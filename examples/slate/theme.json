@@ -5,7 +5,10 @@
     "id": "slate",
     "name": "墨岩",
     "author": "YG",
-    "license": "GPL-3.0-or-later"
+    "license": "GPL-3.0-or-later",
+    "description": "直角方框、深青灰高亮，青简内置的方角主题",
+    "version": "1.1.0",
+    "tags": ["方角", "简约", "青色"]
   },
 
   "variables": {

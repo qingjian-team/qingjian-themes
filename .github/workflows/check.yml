@@ -16,16 +16,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Check themes
-        run: python3 tools/check.py --index index.json
+        if: github.event_name != 'pull_request'
+        run: python3 tools/check.py
+
+      - name: Check themes and versions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tools/check.py --since "origin/$BASE_REF"
 
       # 素材授权由投稿人在 PR 模板里勾选确认；没勾不合
       - name: Check license confirmation
         if: github.event_name == 'pull_request'
         env:
           BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
+          # 没动主题的 PR（脚本、文档）不涉及素材
+          git diff --quiet "origin/$BASE_REF...HEAD" -- themes examples && exit 0
           if ! grep -qE '^- \[[xX]\] 主题里的图片是原创' <<<"$BODY"; then
             echo "::error::请在 PR 描述里勾选素材与授权那一项（见 README「许可」）"
             exit 1

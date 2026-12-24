@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""校验主题目录，可选生成官网用的 index.json。
+"""校验主题目录。
 
     python3 tools/check.py                     # 校验 themes/ 与 examples/ 下的全部主题
     python3 tools/check.py themes/foo          # 只校验这几个
-    python3 tools/check.py --index index.json  # 校验全部并写出索引
+    python3 tools/check.py --since origin/main # 另查：改了的主题 version 有没有升（PR 的 CI 这样跑）
 
 规则见 README「提交主题」；改了规则同步那一节。
 """
 
 import argparse
+import functools
 import json
 import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -222,6 +224,11 @@ class Theme:
         tags = meta.get("tags", [])
         if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
             self.error("meta.tags 是字符串数组")
+        elif not self.example and (unknown := [t for t in tags if t not in known_tags()]):
+            print(f"{self.path.relative_to(ROOT)}: 标签 {'、'.join(unknown)} 不在 tags.json 里，优先从里面选意思相近的；确实没有就一起加上，带各语言译名")
+        url = meta.get("author_url")
+        if url is not None and not (isinstance(url, str) and url.startswith("https://")):
+            self.error(f"meta.author_url 写 https:// 开头的网址，现在是 {url!r}")
         if meta.get("appearance") not in (None, "light", "dark"):
             self.error('meta.appearance 只能是 "light"、"dark" 或不写')
         for ref in image_refs([data, *surfaces]):
@@ -287,25 +294,33 @@ class Theme:
         order = {name: i for i, name in enumerate(standard)}
         self.previews = sorted((f for f in files if f != "cover.png"), key=lambda f: (order.get(f, len(order)), f))
 
-    def index_entry(self):
-        meta = self.meta
-        base = self.path.relative_to(ROOT).as_posix()
-        return {
-            "id": meta.get("id"),
-            "name": meta.get("name"),
-            "author": meta.get("author"),
-            "license": meta.get("license"),
-            "description": meta.get("description"),
-            "version": meta.get("version"),
-            "min_qingjian": meta.get("min_qingjian"),
-            "tags": meta.get("tags", []),
-            "appearance": meta.get("appearance"),
-            "example": self.example,
-            "path": base,
-            "readme": f"{base}/README.md",
-            "cover": f"{base}/preview/cover.png",
-            "screenshots": [f"{base}/preview/{name}" for name in self.previews],
-        }
+
+@functools.cache
+def known_tags():
+    return json.loads((ROOT / "tags.json").read_text(encoding="utf-8")).keys()
+
+
+def git(*args):
+    return subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
+def unbumped(since):
+    """进主题包的文件改了，meta.version 就要升：青简按版本号判断有没有更新，发版也按它。只改介绍（README.md）与截图不用升。"""
+    changed = {}
+    for name in git("diff", "--name-only", f"{since}...HEAD", "--", "themes").splitlines():
+        parts = name.split("/")
+        if len(parts) > 2 and parts[2] not in ("preview", "README.md"):
+            changed.setdefault(parts[1], []).append("/".join(parts[2:]))
+    errors = []
+    for theme_id, files in sorted(changed.items()):
+        path = f"themes/{theme_id}/theme.json"
+        if not (ROOT / path).is_file() or not git("ls-tree", "--name-only", since, "--", path):
+            continue
+        old = json.loads(strip_jsonc(git("show", f"{since}:{path}")))["meta"]["version"]
+        new = json.loads(strip_jsonc((ROOT / path).read_text(encoding="utf-8")))["meta"]["version"]
+        if version_key(new) <= version_key(old):
+            errors.append(f"themes/{theme_id}: 改了 {'、'.join(files[:3])}{' 等' if len(files) > 3 else ''}，meta.version 要比 {old} 高，现在是 {new}")
+    return errors
 
 
 def all_theme_dirs():
@@ -318,21 +333,19 @@ def all_theme_dirs():
 def main():
     parser = argparse.ArgumentParser(description="校验青简主题")
     parser.add_argument("dirs", nargs="*", type=Path, help="只校验这些主题目录")
-    parser.add_argument("--index", type=Path, help="校验全部主题并写出索引")
+    parser.add_argument("--since", help="和这个提交比，改了的主题要升版本号")
     args = parser.parse_args()
-    dirs = [d.resolve() for d in args.dirs] if args.dirs and not args.index else list(all_theme_dirs())
+    dirs = [d.resolve() for d in args.dirs] if args.dirs else list(all_theme_dirs())
     themes = [Theme(d).check() for d in dirs]
     errors = [e for t in themes for e in t.errors]
+    if args.since and not errors:
+        errors = unbumped(args.since)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         print(f"\n{len(errors)} 处不合规，规则见 README「提交主题」。", file=sys.stderr)
         return 1
     print(f"{len(themes)} 个主题校验通过")
-    if args.index:
-        index = {"schema": SCHEMA, "themes": [t.index_entry() for t in themes]}
-        args.index.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"已写出 {args.index}")
     return 0
 
 

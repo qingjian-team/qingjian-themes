@@ -1,0 +1,57 @@
+# 合进 main 就发版：theme.json 的版本还没有 Release 的主题（标签 `<id>-v<版本>`），逐个打包、建 Release，最后把清单与小图推到 index 分支。
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths: ['themes/**', 'tags.json', 'tools/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 一次只跑一个；排队中的被新的顶掉也没关系，新的那次会把还没发的一起发
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check themes
+        run: python3 tools/check.py
+
+      - name: Pack new versions
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/release.py
+
+      - name: Create releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAGS: ${{ steps.pending.outputs.tags }}
+        run: |
+          for tag in $TAGS; do
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
+              --title "$(cat "dist/$tag.title")" --notes-file "dist/$tag.md" \
+              "dist/$tag"/*.qjt "dist/$tag/manifest.json"
+          done
+
+      # index 分支每次整个换成新生成的一份，不留历史；main 有保护，自动任务推不进去
+      - name: Update the index branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webp
+          python3 tools/index.py
+          export GIT_INDEX_FILE="$RUNNER_TEMP/theme-index"
+          git --git-dir="$PWD/.git" --work-tree="$PWD/dist/index" add --all
+          commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit-tree "$(git write-tree)" -m "主题清单：$GITHUB_SHA")
+          git push -q --force origin "$commit:refs/heads/index"

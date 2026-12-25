@@ -8,7 +8,8 @@
     "license": "GPL-3.0-or-later AND LicenseRef-Character",
     "appearance": "light",
     "description": "粉色双层边框与音频线，波奇酱抱着吉他趴在窗口边上",
-    "version": "1.2.0",
+    "version": "1.2.1",
+    "min_qingjian": "0.4.2",
     "tags": ["二次元", "粉色", "浅色"]
   },
 
@@ -252,7 +253,7 @@
   },
 
   // 点击按格分区；左边纸箱里的人物不接点击
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [4, 9, 4, 60], "radius": 16,
       "fill": "#f5b8c5",

@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "铝合金与金属拉丝，简洁而现代：浅色银铝、深色深空灰，按下去的金属键当高亮",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["金属", "简约", "现代"]
   },
@@ -198,7 +198,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "radius": 12,
     "background": "@metal_mid",
     "effects": [{ "type": "drop-shadow", "y": 4, "blur": 12, "color": "@shadow" }]

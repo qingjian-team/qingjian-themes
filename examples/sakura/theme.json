@@ -10,7 +10,8 @@
     "license": "GPL-3.0-or-later",
     "appearance": "light",
     "description": "粉紫玻璃底，人物与樱花装饰，青简内置的展示主题",
-    "version": "1.2.0",
+    "version": "1.2.1",
+    "min_qingjian": "0.4.2",
     "tags": ["二次元", "粉色", "浅色"]
   },
 
@@ -291,7 +292,7 @@
   },
 
   // 点击按格分区（见 docs/design/theme.md「状态条」），伸出去的樱花不接点击
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [4, 8, 4, 20], "radius": 15,
       "fill": { "linear": 180, "stops": [["#f9eeff", 0], ["#fff6fc", 0.55], ["#f2e7fa", 1]] },

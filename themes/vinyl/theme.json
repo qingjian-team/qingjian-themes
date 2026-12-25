@@ -8,7 +8,7 @@
     "license": "GPL-3.0-or-later",
     "appearance": "dark",
     "description": "黑胶唱片的沉静质感：深色纹理底、红标签高亮，旁边一张唱片慢慢转",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["深色", "复古", "音乐"]
   },
@@ -135,7 +135,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "radius": 12,
     "background": "#1f1f22",
     "effects": [{ "type": "drop-shadow", "y": 6, "blur": 14, "color": "#000000a0" }]

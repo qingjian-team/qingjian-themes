@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "姜饼做墙、糖霜做屋檐，顶上一面带圆窗的山墙，烟囱顶着雪。姜饼人在角落摇摆，另一角靠着一根拐杖糖。高亮是一块挤了糖霜边的姜饼",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["节日", "圣诞", "插画", "可爱"]
   },
@@ -192,7 +192,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [12, 14, 12, 14], "radius": 10,
       "fill": { "linear": 180, "stops": ["@dough_top", "@dough_low"] },

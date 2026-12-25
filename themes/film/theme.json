@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "一段胶片：上下片边排着齿孔，高亮是一格曝光的琥珀色画面，角上带一点漏光",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["复古", "摄影", "电影"]
   },
@@ -172,7 +172,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [9, 8, 9, 8], "radius": 2, "fill": "@surface",
       "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],

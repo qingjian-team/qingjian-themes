@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "亚麻布的织纹与一圈缝线，高亮是一块缝上去的靛蓝帆布补丁，角上缝着木扣",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["温暖", "手作", "布艺"]
   },
@@ -459,7 +459,7 @@
       "fill": "@surface"
     }
   },
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame",
       "padding": [10, 12, 10, 12],

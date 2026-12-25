@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "竹里四时之春：晨雾里的竹林，细雨斜斜地落，新笋刚破土；高亮是一片雨洗过的嫩绿，还挂着水珠",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["清新", "风景", "插画", "竹里四时"]
   },
@@ -219,7 +219,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },

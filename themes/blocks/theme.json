@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "模块化的积木风格，活泼有趣：拼色边条、扣在框上的积木、一块蓝色积木当高亮",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["可爱", "多彩", "玩具"]
   },
@@ -181,7 +181,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [4, 6, 4, 10], "radius": 10, "fill": "@surface",
       "border": { "width": 3, "color": "@yellow" },

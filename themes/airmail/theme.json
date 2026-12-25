@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "航空信封的红蓝斜纹边，一枚带齿孔的邮票当高亮，角上贴着邮票和邮戳",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["复古", "文艺", "纸张"]
   },
@@ -147,7 +147,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [7, 9, 7, 9], "radius": 3, "fill": "@surface",
       "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],

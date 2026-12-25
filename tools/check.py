@@ -44,7 +44,7 @@ FONT_SUFFIXES = {".ttf", ".otf", ".ttc"}
 # fonts/ 里除了字体只放许可证全文（OFL.txt、LICENSE 等）
 FONT_LICENSE = re.compile(r"^(OFL|LICENSE|COPYING)[\w.-]*$", re.IGNORECASE)
 # 显示面可以分文件写，每个文件直接写那一节的内容（与 qingjian-render 的 surface_files.rs 一致）
-SURFACE_FILES = ("candidates.json", "status.json", "panel.json", "keyboard.json", "menu.json")
+SURFACE_FILES = ("candidates.json", "status_bar.json", "panel.json", "keyboard.json", "menu.json")
 TOP_LEVEL_FILES = {"theme.json", "README.md", "LICENSE", *SURFACE_FILES}
 
 
@@ -121,6 +121,8 @@ def newer_features(data, surface_files, image_files):
                 walk(value)
 
     walk(data)
+    if "status_bar.json" in surface_files or any("status_bar" in section for section in data if isinstance(section, dict)):
+        found.append(("0.4.2", "状态条 status_bar"))
     if surface_files:
         found.append(("0.4.1", f"分文件写显示面（{'、'.join(surface_files)}）"))
     if any(f.suffix.lower() in {".jpg", ".jpeg", ".webp"} for f in image_files):
@@ -191,6 +193,8 @@ class Theme:
         data = self.read_json("theme.json")
         if data is None:
             return
+        if "status" in data or (self.path / "status.json").is_file():
+            self.error("状态条那一节改名叫 status_bar（分文件写的是 status_bar.json），换成新名字，meta.min_qingjian 写 0.4.2")
         surfaces = []
         for name in SURFACE_FILES:
             if (self.path / name).is_file():

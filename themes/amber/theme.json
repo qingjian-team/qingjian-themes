@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
         "description": "温润通透的琥珀，仿佛封存了时光：透亮的琥珀框里封着一片叶子，框下挂着树脂滴",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["温暖", "通透", "自然"]
   },
@@ -215,7 +215,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [7, 9, 7, 9], "radius": 14,
       "fill": { "linear": 170, "stops": ["@amber_hi", ["@amber_mid", 0.5], "@amber_lo"] },

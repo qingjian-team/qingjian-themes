@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "浅海的水面晃着阳光的波纹，底边是一道浪花漫上沙滩，沙上躺着几块海玻璃，盐粒偶尔闪一下；高亮是一片磨砂的海玻璃",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["清爽", "海边", "夏天"]
   },
@@ -191,7 +191,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 14, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sea_top", ["@sea_mid", 0.4], ["@sea_low", 0.72], "@sea_low"] },

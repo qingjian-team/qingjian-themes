@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "破晓时分：远山三层叠进晨雾，太阳刚从山后探出头，芦苇在风里轻轻摇；高亮是一抹日出的霞光",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["温暖", "风景", "插画"]
   },
@@ -210,7 +210,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.55], "@sky_low"] },

@@ -7,7 +7,8 @@
     "author": "YG",
     "license": "GPL-3.0-or-later",
     "description": "直角方框、深青灰高亮，青简内置的方角主题",
-    "version": "1.2.0",
+    "version": "1.2.1",
+    "min_qingjian": "0.4.2",
     "tags": ["方角", "简约", "青色"]
   },
 
@@ -114,7 +115,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "radius": 0,
     "separator_width": 1,
     "effects": [{ "type": "drop-shadow", "y": 2, "blur": 0, "color": "@shadow" }]

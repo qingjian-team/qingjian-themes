@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "竹里四时之秋：午后斜阳穿过泛黄的竹林，竹叶一片片飘落，一行雁从天上飞过；入夜一轮圆月。高亮是琥珀暖黄",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["温暖", "风景", "插画", "竹里四时"]
   },
@@ -293,7 +293,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },

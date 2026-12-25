@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "竹里四时之冬：雪后的竹林，枝叶压着雪，积雪不时从枝头滑落，细雪慢慢飘；竹根边一枝红梅。高亮是带霜花的冰蓝",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["清冷", "风景", "插画", "竹里四时"]
   },
@@ -280,7 +280,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },

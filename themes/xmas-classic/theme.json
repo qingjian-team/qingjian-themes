@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "红绿缎带绕一圈，顶上系着蝴蝶结，两角插着冬青和红果。高亮是一枚红色火漆印",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["节日", "圣诞", "插画"]
   },
@@ -156,7 +156,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [9, 11, 9, 11], "radius": 10, "fill": "@surface",
       "effects": [{ "type": "drop-shadow", "y": 4, "blur": 10, "color": "@shadow" }],

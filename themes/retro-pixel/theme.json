@@ -7,7 +7,8 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "八位游戏机年代的对话框：像素字体、双层硬边框、块状阴影，高亮行带一个选单光标",
-    "version": "0.1.0",
+    "version": "0.1.1",
+    "min_qingjian": "0.4.2",
     "tags": ["像素", "复古", "游戏"]
   },
 
@@ -163,7 +164,7 @@
     }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": 6, "radius": 0, "fill": "@surface",
       "effects": [{ "type": "drop-shadow", "x": 3, "y": 3, "blur": 0, "color": "@shadow" }],

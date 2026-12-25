@@ -36,7 +36,7 @@ tools/sync-examples.py  把青简仓库的内置主题同步到 examples/（维�
 ```
 themes/my-theme/
   theme.json            主题文件
-  status.json 等        可选，把某一部分单独写成一个文件（见下）
+  status_bar.json 等    可选，把某一部分单独写成一个文件（见下）
   README.md             官网详情页的介绍：风格、设计说明、素材出处、更新记录
   LICENSE               可选，许可证全文
   images/               主题用到的图片（png / jpg / webp / svg）
@@ -63,8 +63,8 @@ themes/my-theme/
   - `version`：主题自己的版本号，如 `1.0.0`，更新时递增；改了主题文件却没升，CI 不过，用户也收不到更新（只改 `README.md` 与截图不用升）
   - `tags`：可选，字符串数组，如 `["温暖", "插画"]`。优先从 [`tags.json`](tags.json) 里选；没有合适的可以一起加上，带各语言译名
   - `author_url`：可选，作者主页，`https://` 开头，青简设置里点作者名会打开它
-  - `min_qingjian`：用到了较新的写法时必填，写能正确显示这个主题的最低青简版本，如 `"0.4.2"`。官网按它标出需要的版本，青简 0.4.2 起导入时也会检查。`tools/check.py` 认得这些写法：图片平铺 `"repeat": "round"`、按浅色 / 深色分开写的图片或渐变填充（0.4.2 起），分文件写、JPG / WebP 图片（0.4.1 起）；用到了却没写或写低了会报错
-- **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。
+  - `min_qingjian`：用到了较新的写法时必填，写能正确显示这个主题的最低青简版本，如 `"0.4.2"`。官网按它标出需要的版本，青简 0.4.2 起导入时也会检查。`tools/check.py` 认得这些写法：图片平铺 `"repeat": "round"`、按浅色 / 深色分开写的图片或渐变填充、状态条 `status_bar`（0.4.2 起），分文件写、JPG / WebP 图片（0.4.1 起）；用到了却没写或写低了会报错
+- **分文件**（可选，青简 0.4.1 起）：`candidates.json`、`status_bar.json`、`panel.json`、`keyboard.json`、`menu.json` 分别写 `theme.json` 里的 `windows`、`status_bar`、`panel`、`keyboard`、`menu`，文件里直接写那一节的内容，合并到 `theme.json` 上。`meta` 一定写在 `theme.json` 里。状态条以前叫 `status`，青简 0.4.2 起改名 `status_bar`，这里只收新名字。
 - **图片**：只引用主题文件夹里的相对路径。
 - **字体**：一般写系统字体或常见字体的名字。风格离不开某个字体时（比如像素字体）可以放进 `fonts/`：只收 OFL 这类允许再分发的字体，同目录附上许可证全文（`OFL.txt`、`LICENSE` 等）；可以裁掉用不到的字缩小体积，字体算进整个主题的大小。
 - **截图**：都是 PNG，每张不超过 500 KB。必须有 `vertical.png`、`horizontal.png`，没锁定外观的还要 `vertical-dark.png`；其余显示面建议都有。额外截图（`01-xxx.png`）最多 6 张，不算封面与五个显示面。截图要是青简里实际显示的样子。转格式、压缩、改尺寸可以用 [Squoosh](https://squoosh.app)，网页版，不用安装。

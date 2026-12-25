@@ -19,7 +19,7 @@ from pathlib import Path
 from check import strip_jsonc
 
 ROOT = Path(__file__).resolve().parent.parent
-SURFACE_FILES = ["candidates.json", "status.json", "panel.json", "keyboard.json", "menu.json"]
+SURFACE_FILES = ["candidates.json", "status_bar.json", "panel.json", "keyboard.json", "menu.json"]
 
 
 def meta_span(text):

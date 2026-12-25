@@ -7,7 +7,7 @@
     "author": "青简",
     "license": "GPL-3.0-or-later",
     "description": "竹里四时之夏：正午的竹荫，叶缝里筛下光斑，一只蜻蜓停在半空；入夜萤火在林间明灭。高亮是竹荫下的深翠",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_qingjian": "0.4.2",
     "tags": ["清凉", "风景", "插画", "竹里四时"]
   },
@@ -286,7 +286,7 @@
     "strip": { "fill": "@surface" }
   },
 
-  "status": {
+  "status_bar": {
     "root": {
       "type": "frame", "padding": [10, 12, 12, 12], "radius": 12,
       "fill": { "linear": 180, "stops": ["@sky_top", ["@sky_mid", 0.5], "@sky_low"] },

@@ -1,0 +1,398 @@
+{
+  // ==========================================================================
+  // qingjian-zhusha · 朱砂白
+  // 青简（Qingjian）候选窗口主题 · theme schema 1
+  // 设计：暖白瓷底 + 朱砂红点缀；细描边、双层轻投影、红底白字高亮。
+  // 说明：本文件使用 JSONC（允许 // 与 /* */ 注释）；字段语义以
+  //       https://qingjian.app/docs/advanced/custom-themes 与青简 0.4.1 为准。
+  // ==========================================================================
+
+  // 以「青简绿」内置主题为兜底：下面已写出全部显示面与组件，extends 只负责
+  // 在未来版本新增可选键时提供安全回退；底主题的图片不会被引用。
+  "extends": "qingjian",
+  "schema": 1,
+
+  // --------------------------------------------------------------------------
+  // meta：主题身份。id 必须等于本目录名，且不能与内置主题重名。
+  // description / version / tags 供主题仓库与展示页使用；青简 0.4.1 会忽略不认识的
+  // meta 键，0.4.2 起支持 min_qingjian。
+  // 若希望无论系统深浅色都强制显示暖白外观，可在 meta 中加 "appearance": "light"。
+  // --------------------------------------------------------------------------
+  "meta": {
+    "id": "qingjian-zhusha",
+    "name": "qingjian-zhusha · 朱砂白",
+    "author": "bytebug-sudo",
+    "license": "GPL-3.0-or-later",
+    "description": "白瓷暖白底配朱砂红：细描边、轻投影、红底白字高亮，干净锐利、长久耐看。",
+    "version": "1.0.0",
+    "min_qingjian": "0.4.1",
+    "tags": ["红白", "极简", "高对比", "浅色"]
+  },
+
+  // --------------------------------------------------------------------------
+  // variables：设计令牌。每个值可写成 "#rrggbb" / "#rrggbbaa"，
+  // 或 { "light": ..., "dark": ... } 分别对应系统浅色 / 深色外观。
+  // 注意：变量只能写颜色字面量，不能引用另一个变量。
+  // --------------------------------------------------------------------------
+  "variables": {
+    // —— 表面与分隔 ——
+    "surface": { "light": "#FAF9F8", "dark": "#18191C" },        // 窗口底色（微暖白 / 墨炭）
+    "surface_top": { "light": "#FFFFFF", "dark": "#1F2125" },    // 顶部渐变起点（纯白 / 稍亮炭黑）
+    "edge": { "light": "#E6DFDC", "dark": "#34373E" },            // 1pt 外描边：窗、状态条、菜单
+    "divider": { "light": "#ECE7E4", "dark": "#2C2F36" },        // 细分隔线：拼音行下方、面板、状态格
+    "key": { "light": "#F2EFED", "dark": "#2A2D33" },             // 中性控件底：关闭按钮等
+    "hover": { "light": "#FBEAEC", "dark": "#3A2429" },          // 右键菜单悬停项底色（浅红晕）
+
+    // —— 文字层级（均已按各自底色核算 WCAG 对比度）——
+    "text": { "light": "#1F2328", "dark": "#F2F3F5" },            // 主文字：候选词、菜单、面板条目
+    "gloss": { "light": "#4B5563", "dark": "#C3C9D2" },           // 次级：译文、未选标签、翻页箭头
+    "faint": { "light": "#6B7280", "dark": "#9AA3AE" },           // 三级：序号、页码、提示
+    "dim": { "light": "#9AA1AB", "dark": "#5D6470" },             // 禁用箭头：明显淡于 gloss
+    "disabled_fill": { "light": "#F1EFED", "dark": "#202226" },  // 键位提示里「拼不出」的键面
+    "disabled_text": { "light": "#7A828D", "dark": "#8D96A2" },   // 禁用键面文字：可辨但明显退后
+
+    // —— 品牌红：填充与前景分开，保证深色模式也过对比度 ——
+    "accent": { "light": "#C22133", "dark": "#C62436" },                  // 朱砂红：高亮底、按下键、当前分组
+    "accent_text": { "light": "#C22133", "dark": "#FF8B96" },             // 红字/红图标前景：拼音已敲部分、光标、声母
+    "status_accent": { "light": "#C22133", "dark": "#FF8B96" },           // 状态条未写 root 时的回退强调色；同时盖掉底主题遗留的青色
+    "soft_red": { "light": "#FBE9EB", "dark": "#3B2328" },                // 浅红底：可接续键、悬停
+    "on_soft_red": { "light": "#8F1423", "dark": "#FFB3BC" },             // 浅红底上的深红字
+
+    // —— 语义词色：克制使用，避免与主强调红混淆 ——
+    "fresh": { "light": "#A34912", "dark": "#F2A65A" },           // 生词译文：深琥珀
+    "cloud": { "light": "#315E8C", "dark": "#8CB8EE" },           // 云端候选与云朵：深钢蓝
+    "diff": { "light": "#C22133", "dark": "#FF8B96" },            // 非高亮行里「与首选不同」的字
+
+    // —— 键帽与阴影 ——
+    "key_top": { "light": "#FFFFFF", "dark": "#2E3138" },         // 键帽渐变上端
+    "key_bottom": { "light": "#F4F1EF", "dark": "#26292F" },      // 键帽渐变下端
+    "shadow_key": { "light": "#1F23281C", "dark": "#00000080" },  // 贴地短影（y=1, blur=2）
+    "shadow_ambient": { "light": "#1F23281A", "dark": "#00000066" }, // 环境长影（y=8, blur=22）
+
+    // —— 手机键盘配色令牌（按文档列出；Android 是否读取自定义主题需按实际版本确认）——
+    "kb_board": { "light": "#ECE8E5", "dark": "#111216" },        // 键盘底板
+    "kb_function": { "light": "#DAD5D2", "dark": "#2A2C32" },     // 功能键
+    "kb_brand": { "light": "#C22133", "dark": "#C62436" },        // 回车键
+
+    // —— 高亮行专用色：红底上的白与近白，全部 >= 4.5:1（按 accent 两套底色核算）——
+    // 这组颜色在浅色 / 深色下共用，因为两套 accent 的亮度接近。
+    "hl_text": "#FFFFFF",     // 高亮候选词：纯白
+    "hl_gloss": "#FFE9EB",    // 高亮行译文 / 辅码：微粉白
+    "hl_faint": "#FFE0E4",    // 高亮行序号：再退一档的粉白
+    "hl_fresh": "#FFEACB",    // 高亮行生词译文：暖杏白
+    "hl_cloud": "#DCEEFF",    // 高亮行云端候选：冷雾蓝
+    "hl_diff": "#FFE9A0"      // 高亮行差异字：浅金，与白字区分明显
+  },
+
+  // --------------------------------------------------------------------------
+  // text：字体与字号。单位是「点」，随系统 DPI 等比缩放。
+  // 设置里的「候选字号 / 译文字号 / 候选字粗细」会覆盖对应样式，这是预期行为。
+  // family 写 macOS / Windows 都常见的黑体；system 表示跟随设置里的字体。
+  // --------------------------------------------------------------------------
+  "text": {
+    "gamma": { "light": 0.88, "dark": 0.82 }, // 文字覆盖率 gamma：<1 略加粗笔画；越小越粗
+    "family": ["PingFang SC", "Microsoft YaHei", "system"], // 默认字族回退链
+    "styles": {
+      "candidate": { "size": 18, "line_height": 24, "weight": "medium" },  // 候选词：18/24 中等
+      "annotation": { "size": 13, "line_height": 17, "weight": "regular" }, // 译文、拼音、辅码：13/17
+      "index": { "size": 12, "line_height": 16, "weight": "medium" }        // 序号、页码：12/16，略加粗保清晰
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // components：可复用节点。id="highlight" 的节点带 transition，
+  // 高亮换行时由渲染器按同名 id 做位置与尺寸过渡（颜色不过渡）。
+  // --------------------------------------------------------------------------
+  "components": {
+    // 翻页器：页码 + 左右可点箭头；到头的箭头用 @dim 表示不可用。
+    "pager": {
+      "type": "frame", "when": "page", "gap": 2,
+      "children": [
+        { "type": "icon", "icon": "chevron-left", "size": 10, "height": 16, "action": "previous_page",
+          "color": { "if": "page.previous", "then": "@gloss", "else": "@dim" } },
+        { "type": "text", "bind": "page", "font": "index", "color": "@faint", "margin": [2, 0, 0, 2] },
+        { "type": "icon", "icon": "chevron-right", "size": 10, "height": 16, "action": "next_page",
+          "color": { "if": "page.next", "then": "@gloss", "else": "@dim" } }
+      ]
+    },
+
+    // 顶部拼音行 + 右侧附加文字（云联想等）；下方一条 1pt 分隔线。
+    // 整组仅在 preedit 或 trailing 存在时出现，因此不会给纯候选窗增加空行。
+    "top_line": {
+      "type": "frame", "when": "preedit|trailing", "direction": "column", "gap": 6,
+      "padding": [3, 2, 0, 2], "margin": [0, 0, 8, 0],
+      "children": [
+        { "type": "frame", "gap": 14, "children": [
+          // typed=已敲部分（品牌红）；rest=未确认部分（中性灰）；struck=纠错删除线（淡灰）
+          { "type": "preedit", "when": "preedit", "font": { "base": "annotation", "weight": "medium" },
+            "typed": "@accent_text", "rest": "@gloss", "struck": "@faint",
+            "caret": { "width": 2, "color": "@accent_text" } },
+          { "type": "frame", "when": "trailing", "children": [
+            { "type": "icon", "icon": "cloud", "when": "trailing.cloud", "size": 13, "height": 17,
+              "color": "@cloud", "margin": [0, 4, 0, 0] },
+            { "type": "text", "bind": "trailing.text", "when": "trailing.cloud", "font": "annotation", "color": "@cloud" },
+            { "type": "text", "bind": "trailing.text", "when": "!trailing.cloud", "font": "annotation", "color": "@gloss" }
+          ] }
+        ] },
+        { "type": "frame", "height": 1, "fill": "@divider", "align_self": "stretch" }
+      ]
+    },
+
+    // 一个候选词：云朵图标 + 候选词 + 可选辅码。
+    // 云端候选始终用 @cloud；高亮时整行换成对应的 hl_* 颜色。
+    // diff：与首选不同的字用 @diff / @hl_diff 标出（设置里可关闭）。
+    "word": {
+      "type": "frame",
+      "children": [
+        { "type": "icon", "icon": "cloud", "when": "cloud", "size": 13, "height": 24,
+          "color": { "if": "highlighted", "then": "@hl_cloud", "else": "@cloud" }, "margin": [0, 4, 0, 0] },
+        { "type": "text", "bind": "text", "when": "cloud", "font": "candidate",
+          "color": { "if": "highlighted", "then": "@hl_cloud", "else": "@cloud" },
+          "diff": { "if": "highlighted", "then": "@hl_diff", "else": "@diff" } },
+        { "type": "text", "bind": "text", "when": "!cloud", "font": "candidate",
+          "color": { "if": "highlighted", "then": "@hl_text", "else": "@text" },
+          "diff": { "if": "highlighted", "then": "@hl_diff", "else": "@diff" } },
+        { "type": "text", "bind": "code", "when": "code", "font": "annotation",
+          "color": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" }, "margin": [3, 5, 0, 0] }
+      ]
+    },
+
+    // 竖排一行：高亮条横跨整行，左右各伸出 6pt，最终距窗口边 4pt。
+    "row": {
+      "type": "frame",
+      "children": [
+        { "type": "frame", "id": "highlight", "transition": { "duration": 120, "easing": "ease-out" },
+          "when": "highlighted", "span": "row", "margin": [1, -6, 1, -6], "fill": "@accent", "radius": 6,
+          "effects": [{ "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" }] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [10, 0, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [5, 0, 0, 8] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "font": "annotation",
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" },
+          "margin": [8, 0, 0, 8] }
+      ]
+    },
+
+    // 横排一项：高亮条绝对定位在内容背后，上下撑满，左右各伸出 6pt。
+    "item": {
+      "type": "frame", "padding": [5, 0, 5, 0],
+      "children": [
+        { "type": "frame", "id": "highlight", "transition": { "duration": 120, "easing": "ease-out" },
+          "when": "highlighted", "position": "absolute", "inset": [0, -6, 0, -6],
+          "fill": "@accent", "radius": 6,
+          "effects": [{ "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" }] },
+        { "type": "text", "bind": "index", "font": "index", "margin": [9, 4, 0, 0],
+          "color": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } },
+        { "type": "use", "component": "word", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    // —— 手机候选条（windows.strip）专用组件，保持与桌面一致的白底红高亮 ——
+    "strip_top": {
+      "type": "frame", "when": "preedit|trailing", "padding": [4, 12, 2, 12], "gap": 16,
+      "children": [
+        { "type": "preedit", "when": "preedit", "font": { "base": "annotation", "weight": "medium" },
+          "typed": "@accent_text", "rest": "@gloss", "struck": "@faint",
+          "caret": { "width": 2, "color": "@accent_text" } },
+        { "type": "text", "bind": "trailing.text", "when": "trailing", "font": "annotation", "color": "@gloss" }
+      ]
+    },
+    "strip_cell": {
+      "type": "frame", "direction": "column", "padding": [4, 12, 4, 12],
+      "children": [
+        { "type": "frame", "id": "highlight", "transition": { "duration": 120, "easing": "ease-out" },
+          "when": "highlighted", "position": "absolute", "inset": [0, 3, 0, 3],
+          "fill": "@accent", "radius": 8,
+          "effects": [{ "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" }] },
+        { "type": "frame", "align_self": "center", "children": [
+          { "type": "icon", "icon": "cloud", "when": "cloud", "size": 14, "height": 24,
+            "color": { "if": "highlighted", "then": "@hl_cloud", "else": "@cloud" }, "margin": [0, 4, 0, 0] },
+          { "type": "text", "bind": "text", "when": "cloud",
+            "font": { "base": "candidate", "size": 19, "line_height": 24 },
+            "color": { "if": "highlighted", "then": "@hl_cloud", "else": "@cloud" },
+            "diff": { "if": "highlighted", "then": "@hl_diff", "else": "@diff" } },
+          { "type": "text", "bind": "text", "when": "!cloud",
+            "font": { "base": "candidate", "size": 19, "line_height": 24 },
+            "color": { "if": "highlighted", "then": "@hl_text", "else": "@text" },
+            "diff": { "if": "highlighted", "then": "@hl_diff", "else": "@diff" } }
+        ] },
+        { "type": "annotation", "bind": "annotation", "when": "annotations", "align_self": "center",
+          "font": { "base": "annotation", "size": 12, "line_height": 15 },
+          "gloss": { "if": "highlighted", "then": "@hl_gloss", "else": "@gloss" },
+          "fresh": { "if": "highlighted", "then": "@hl_fresh", "else": "@fresh" },
+          "faint": { "if": "highlighted", "then": "@hl_faint", "else": "@faint" } }
+      ]
+    },
+
+    // Windows 悬浮状态条的一格：左侧细分隔线 + 文字或齿轮。
+    // 当前生效的格子（emphasized）用朱砂红圆角底 + 白字，其余格子为中性炭黑。
+    "status-cell": {
+      "type": "frame", "align_self": "center",
+      "children": [
+        { "type": "frame", "when": "!first", "width": 1, "height": 14, "align_self": "center", "fill": "@divider" },
+        { "type": "frame", "when": "!gear", "height": 28, "padding": [4, 11, 4, 11], "children": [
+          { "type": "frame", "when": "emphasized", "position": "absolute", "inset": [2, 5, 2, 5],
+            "fill": "@accent", "radius": 6,
+            "effects": [{ "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" }] },
+          { "type": "text", "bind": "text",
+            "font": { "base": "candidate", "size": 13, "line_height": 18, "weight": "semibold" },
+            "color": { "if": "emphasized", "then": "@hl_text", "else": "@text" } }
+        ] },
+        { "type": "frame", "when": "gear", "height": 28, "padding": [5, 10, 5, 10], "children": [
+          { "type": "icon", "icon": "gear", "size": 14, "color": "@gloss" }
+        ] }
+      ]
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // windows：显示面。vertical=竖排，horizontal=横排，strip=手机候选条。
+  // 三个根都用 1pt 外描边 + 细渐变底 + 双层投影；不启用 material 毛玻璃，
+  // 因此 Windows 10/11 与 macOS 的观感一致，且不依赖系统材质可用性。
+  // --------------------------------------------------------------------------
+  "windows": {
+    // 竖排：拼音行 / 候选表格 / 右下翻页器
+    "vertical": {
+      "type": "frame", "direction": "column", "padding": [12, 10, 10, 10], "min_width": 216,
+      "fill": { "linear": 180, "stops": ["@surface_top", "@surface"] },
+      "border": { "width": 1, "color": "@edge" }, "radius": 10,
+      "effects": [
+        { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+        { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+      ],
+      "children": [
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "table": { "row_height": 34 }, "align_self": "stretch",
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "row" }] },
+        { "type": "use", "component": "pager", "align_self": "end", "margin": [4, 0, 0, 0] }
+      ]
+    },
+
+    // 横排：候选排成一行，右侧翻页器，当前候选的译文另起一行。
+    "horizontal": {
+      "type": "frame", "direction": "column", "padding": [12, 12, 10, 12],
+      "fill": { "linear": 180, "stops": ["@surface_top", "@surface"] },
+      "border": { "width": 1, "color": "@edge" }, "radius": 10,
+      "effects": [
+        { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+        { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+      ],
+      "children": [
+        { "type": "use", "component": "top_line" },
+        { "type": "frame", "when": "candidates", "align_self": "stretch", "padding": [4, 8, 2, 8], "gap": 14,
+          "children": [
+            { "type": "repeat", "bind": "candidates", "component": "item" },
+            { "type": "frame", "when": "page", "align_self": "center", "margin": [0, -8, 0, "auto"], "padding": [0, 0, 0, 8],
+              "children": [{ "type": "use", "component": "pager", "margin": [8, 0, 0, 0] }] }
+          ] },
+        { "type": "annotation", "bind": "highlighted.annotation", "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation", "gloss": "@gloss", "fresh": "@fresh", "faint": "@faint",
+          "margin": [2, -8, 0, 8], "padding": [2, 0, 2, 0] }
+      ]
+    },
+
+    // 手机候选条：无外框描边与圆角，直接铺满候选条区域。
+    "strip": {
+      "type": "frame", "direction": "column",
+      "fill": "@surface", "padding": [0, 0, 4, 0],
+      "children": [
+        { "type": "use", "component": "strip_top" },
+        { "type": "frame", "when": "candidates", "padding": [0, 10, 0, 10],
+          "children": [{ "type": "repeat", "bind": "candidates", "component": "strip_cell" }] }
+      ]
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // status：Windows 悬浮状态条。写了 root 后按节点树绘制；
+  // 前面的 font / padding 等字段保留为规范要求的完整配置（root 存在时不参与绘制）。
+  // 最左侧的小朱砂点呼应主题名；当前模式 / 全角标点用红底白字强调。
+  // --------------------------------------------------------------------------
+  "status": {
+    "font": "candidate", "padding": 8, "radius": 10,
+    "background": "@surface", "separator": "@divider", "separator_width": 1,
+    "normal": "@gloss", "emphasized": "@status_accent", "gear": "@gloss", "gear_size": 14,
+    "effects": [
+      { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+      { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+    ],
+    "root": {
+      "type": "frame", "padding": [5, 6, 5, 6], "radius": 10,
+      "fill": { "linear": 180, "stops": ["@surface_top", "@surface"] },
+      "border": { "width": 1, "color": "@edge" },
+      "effects": [
+        { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+        { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+      ],
+      "children": [
+        { "type": "frame", "width": 6, "height": 6, "radius": 3, "fill": "@accent",
+          "align_self": "center", "margin": [0, 7, 0, 5] },
+        { "type": "repeat", "bind": "cells", "component": "status-cell" }
+      ]
+    }
+  },
+
+  // --------------------------------------------------------------------------
+  // panel：符号面板（组句时按 ↑ 打开）。排法固定，只配字体、尺寸、颜色与阴影。
+  // 当前分组 = 朱砂红圆角块 + 白字；选中格 = 朱砂红底 + 白字；其余保持白底炭字。
+  // --------------------------------------------------------------------------
+  "panel": {
+    "label_font": { "base": "candidate", "size": 13, "line_height": 17, "weight": "medium" },
+    "hint_font": { "base": "index", "size": 11, "line_height": 14, "weight": "regular" },
+    "item_font": { "base": "candidate", "size": 24, "line_height": 30 },
+    "wide_item_font": { "base": "candidate", "size": 17, "line_height": 22 },
+    "padding": 12, "radius": 10, "cell": 46, "cell_gap": 3, "cell_radius": 6,
+    "pill_padding_x": 10, "pill_padding_y": 4, "pill_gap": 5, "pill_radius": 6,
+    "tab_gap": 14, "underline": 2, "section_gap": 10, "close_size": 20, "close_radius": 6,
+    "background": { "linear": 180, "stops": ["@surface_top", "@surface"] },
+    "text": "@text", "label": "@gloss", "hint": "@faint",
+    "pill_fill": "@accent", "pill_text": "@hl_text",
+    "underline_color": "@accent", "divider": "@divider",
+    "highlight": "@accent", "highlight_text": "@hl_text",
+    "close_fill": "@key", "close_icon": "@gloss",
+    "effects": [
+      { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+      { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // keyboard：双拼 / 五笔键位提示键盘。四种状态必须一眼可分：
+  //   平常 = 白键帽渐变 + 炭字；刚敲下 = 朱砂红键帽 + 白字；
+  //   可接续 = 浅红键帽 + 深红字；拼不出（禁用）= 灰键帽 + 低对比灰字。
+  // 声母 zh / ch / sh 用品牌红字提示。
+  // --------------------------------------------------------------------------
+  "keyboard": {
+    "key_font": { "base": "candidate", "size": 13, "line_height": 17, "weight": "semibold" },
+    "label_font": { "base": "index", "size": 10, "line_height": 12, "weight": "regular" },
+    "root_font": { "base": "candidate", "size": 13, "line_height": 17 },
+    "key_width": 42, "key_height": 48, "root_key_width": 62, "root_key_height": 64,
+    "gap": 5, "padding": 10, "radius": 10, "key_radius": 6,
+    "background": { "linear": 180, "stops": ["@surface_top", "@surface"] },
+    "key_fill": { "linear": 180, "stops": ["@key_top", "@key_bottom"] },
+    "key_text": "@text", "label": "@gloss", "initial": "@accent_text",
+    "pressed_fill": "@accent", "pressed_text": "@hl_text",
+    "next_fill": "@soft_red", "next_text": "@on_soft_red",
+    "dimmed_fill": "@disabled_fill", "dimmed_text": "@disabled_text",
+    "effects": [
+      { "type": "drop-shadow", "y": 1, "blur": 2, "color": "@shadow_key" },
+      { "type": "drop-shadow", "y": 8, "blur": 22, "color": "@shadow_ambient" }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // menu：候选右键菜单（Windows 与 macOS 共用）。
+  // 菜单底必须不透明；hover 用浅红晕标出鼠标所在项。
+  // 注意：菜单只有底色 / 悬停 / 文字 / 线 / 边框 / 圆角可配，没有单独的按下或禁用色。
+  // --------------------------------------------------------------------------
+  "menu": {
+    "background": "@surface_top",
+    "hover": "@hover",
+    "text": "@text",
+    "line": "@divider",
+    "border_width": 1,
+    "radius": 8
+  }
+}

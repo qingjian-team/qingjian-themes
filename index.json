@@ -1,0 +1,795 @@
+{
+  "format": 1,
+  "tags": {
+    "温暖": {
+      "zh-Hant": "溫暖",
+      "en": "Warm",
+      "ja": "暖かい",
+      "es": "Cálido",
+      "vi": "Ấm áp",
+      "de": "Warm"
+    },
+    "清新": {
+      "zh-Hant": "清新",
+      "en": "Fresh",
+      "ja": "さわやか",
+      "es": "Fresco",
+      "vi": "Tươi mát",
+      "de": "Frisch"
+    },
+    "简约": {
+      "zh-Hant": "簡約",
+      "en": "Minimal",
+      "ja": "シンプル",
+      "es": "Minimalista",
+      "vi": "Tối giản",
+      "de": "Schlicht"
+    },
+    "可爱": {
+      "zh-Hant": "可愛",
+      "en": "Cute",
+      "ja": "かわいい",
+      "es": "Tierno",
+      "vi": "Dễ thương",
+      "de": "Niedlich"
+    },
+    "复古": {
+      "zh-Hant": "復古",
+      "en": "Retro",
+      "ja": "レトロ",
+      "es": "Retro",
+      "vi": "Hoài cổ",
+      "de": "Retro"
+    },
+    "现代": {
+      "zh-Hant": "現代",
+      "en": "Modern",
+      "ja": "モダン",
+      "es": "Moderno",
+      "vi": "Hiện đại",
+      "de": "Modern"
+    },
+    "文艺": {
+      "zh-Hant": "文藝",
+      "en": "Artistic",
+      "ja": "アート",
+      "es": "Artístico",
+      "vi": "Nghệ thuật",
+      "de": "Künstlerisch"
+    },
+    "多彩": {
+      "zh-Hant": "多彩",
+      "en": "Colorful",
+      "ja": "カラフル",
+      "es": "Colorido",
+      "vi": "Nhiều màu",
+      "de": "Bunt"
+    },
+    "通透": {
+      "zh-Hant": "通透",
+      "en": "Translucent",
+      "ja": "透明感",
+      "es": "Translúcido",
+      "vi": "Trong suốt",
+      "de": "Transparent"
+    },
+    "插画": {
+      "zh-Hant": "插畫",
+      "en": "Illustrated",
+      "ja": "イラスト",
+      "es": "Ilustrado",
+      "vi": "Minh họa",
+      "de": "Illustriert"
+    },
+    "风景": {
+      "zh-Hant": "風景",
+      "en": "Scenery",
+      "ja": "風景",
+      "es": "Paisaje",
+      "vi": "Phong cảnh",
+      "de": "Landschaft"
+    },
+    "自然": {
+      "zh-Hant": "自然",
+      "en": "Nature",
+      "ja": "自然",
+      "es": "Naturaleza",
+      "vi": "Thiên nhiên",
+      "de": "Natur"
+    },
+    "节日": {
+      "zh-Hant": "節日",
+      "en": "Festive",
+      "ja": "祝祭日",
+      "es": "Festivo",
+      "vi": "Lễ hội",
+      "de": "Festlich"
+    },
+    "圣诞": {
+      "zh-Hant": "聖誕",
+      "en": "Christmas",
+      "ja": "クリスマス",
+      "es": "Navidad",
+      "vi": "Giáng sinh",
+      "de": "Weihnachten"
+    },
+    "像素": {
+      "zh-Hant": "像素",
+      "en": "Pixel",
+      "ja": "ピクセル",
+      "es": "Píxel",
+      "vi": "Pixel",
+      "de": "Pixel"
+    },
+    "游戏": {
+      "zh-Hant": "遊戲",
+      "en": "Games",
+      "ja": "ゲーム",
+      "es": "Juegos",
+      "vi": "Trò chơi",
+      "de": "Spiele"
+    },
+    "音乐": {
+      "zh-Hant": "音樂",
+      "en": "Music",
+      "ja": "音楽",
+      "es": "Música",
+      "vi": "Âm nhạc",
+      "de": "Musik"
+    },
+    "电影": {
+      "zh-Hant": "電影",
+      "en": "Film",
+      "ja": "映画",
+      "es": "Cine",
+      "vi": "Điện ảnh",
+      "de": "Film"
+    },
+    "摄影": {
+      "zh-Hant": "攝影",
+      "en": "Photography",
+      "ja": "写真",
+      "es": "Fotografía",
+      "vi": "Nhiếp ảnh",
+      "de": "Fotografie"
+    },
+    "纸张": {
+      "zh-Hant": "紙張",
+      "en": "Paper",
+      "ja": "紙",
+      "es": "Papel",
+      "vi": "Giấy",
+      "de": "Papier"
+    },
+    "布艺": {
+      "zh-Hant": "布藝",
+      "en": "Fabric",
+      "ja": "布",
+      "es": "Tela",
+      "vi": "Vải",
+      "de": "Stoff"
+    },
+    "手作": {
+      "zh-Hant": "手作",
+      "en": "Handmade",
+      "ja": "手作り",
+      "es": "Artesanal",
+      "vi": "Thủ công",
+      "de": "Handgemacht"
+    },
+    "金属": {
+      "zh-Hant": "金屬",
+      "en": "Metal",
+      "ja": "金属",
+      "es": "Metal",
+      "vi": "Kim loại",
+      "de": "Metall"
+    },
+    "玩具": {
+      "zh-Hant": "玩具",
+      "en": "Toys",
+      "ja": "おもちゃ",
+      "es": "Juguetes",
+      "vi": "Đồ chơi",
+      "de": "Spielzeug"
+    },
+    "海边": {
+      "zh-Hant": "海邊",
+      "en": "Seaside",
+      "ja": "海辺",
+      "es": "Costa",
+      "vi": "Bờ biển",
+      "de": "Meer"
+    },
+    "二次元": {
+      "zh-Hant": "二次元",
+      "en": "Anime",
+      "ja": "二次元",
+      "es": "Anime",
+      "vi": "Anime",
+      "de": "Anime"
+    },
+    "竹里四时": {
+      "zh-Hant": "竹里四時",
+      "en": "Bamboo Seasons",
+      "ja": "竹里四時",
+      "es": "Estaciones del bambú",
+      "vi": "Bốn mùa trúc",
+      "de": "Bambus-Jahreszeiten"
+    },
+    "浅色": {
+      "zh-Hant": "淺色",
+      "en": "Light",
+      "ja": "ライト",
+      "es": "Claro",
+      "vi": "Sáng",
+      "de": "Hell"
+    },
+    "深色": {
+      "zh-Hant": "深色",
+      "en": "Dark",
+      "ja": "ダーク",
+      "es": "Oscuro",
+      "vi": "Tối",
+      "de": "Dunkel"
+    }
+  },
+  "themes": [
+    {
+      "id": "airmail",
+      "name": "信笺",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "航空信封的红蓝斜纹边，一枚带齿孔的邮票当高亮，角上贴着邮票和邮戳",
+      "version": "0.1.1",
+      "tag": "airmail-v0.1.1",
+      "bytes": 5088,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "复古",
+        "文艺",
+        "纸张"
+      ],
+      "cover": "covers/airmail.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "amber",
+      "name": "琥珀",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "温润通透的琥珀，仿佛封存了时光：透亮的琥珀框里封着一片叶子，框下挂着树脂滴",
+      "version": "0.1.1",
+      "tag": "amber-v0.1.1",
+      "bytes": 8202,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "温暖",
+        "通透",
+        "自然"
+      ],
+      "cover": "covers/amber.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "bamboo-autumn",
+      "name": "竹里·秋",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "竹里四时之秋：午后斜阳穿过泛黄的竹林，竹叶一片片飘落，一行雁从天上飞过；入夜一轮圆月。高亮是琥珀暖黄",
+      "version": "0.1.1",
+      "tag": "bamboo-autumn-v0.1.1",
+      "bytes": 35314,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "温暖",
+        "风景",
+        "插画",
+        "竹里四时"
+      ],
+      "cover": "covers/bamboo-autumn.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "bamboo-spring",
+      "name": "竹里·春",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "竹里四时之春：晨雾里的竹林，细雨斜斜地落，新笋刚破土；高亮是一片雨洗过的嫩绿，还挂着水珠",
+      "version": "0.1.1",
+      "tag": "bamboo-spring-v0.1.1",
+      "bytes": 37354,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "清新",
+        "风景",
+        "插画",
+        "竹里四时"
+      ],
+      "cover": "covers/bamboo-spring.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "bamboo-summer",
+      "name": "竹里·夏",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "竹里四时之夏：正午的竹荫，叶缝里筛下光斑，一只蜻蜓停在半空；入夜萤火在林间明灭。高亮是竹荫下的深翠",
+      "version": "0.1.1",
+      "tag": "bamboo-summer-v0.1.1",
+      "bytes": 77622,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "清凉",
+        "风景",
+        "插画",
+        "竹里四时"
+      ],
+      "cover": "covers/bamboo-summer.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "bamboo-winter",
+      "name": "竹里·冬",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "竹里四时之冬：雪后的竹林，枝叶压着雪，积雪不时从枝头滑落，细雪慢慢飘；竹根边一枝红梅。高亮是带霜花的冰蓝",
+      "version": "0.1.1",
+      "tag": "bamboo-winter-v0.1.1",
+      "bytes": 37643,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "清冷",
+        "风景",
+        "插画",
+        "竹里四时"
+      ],
+      "cover": "covers/bamboo-winter.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "blocks",
+      "name": "积木",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "模块化的积木风格，活泼有趣：拼色边条、扣在框上的积木、一块蓝色积木当高亮",
+      "version": "0.1.1",
+      "tag": "blocks-v0.1.1",
+      "bytes": 6925,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "可爱",
+        "多彩",
+        "玩具"
+      ],
+      "cover": "covers/blocks.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "dawn",
+      "name": "晨曦",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "破晓时分：远山三层叠进晨雾，太阳刚从山后探出头，芦苇在风里轻轻摇；高亮是一抹日出的霞光",
+      "version": "0.1.1",
+      "tag": "dawn-v0.1.1",
+      "bytes": 27650,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "温暖",
+        "风景",
+        "插画"
+      ],
+      "cover": "covers/dawn.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "film",
+      "name": "胶片",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "一段胶片：上下片边排着齿孔，高亮是一格曝光的琥珀色画面，角上带一点漏光",
+      "version": "0.1.1",
+      "tag": "film-v0.1.1",
+      "bytes": 6224,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "复古",
+        "摄影",
+        "电影"
+      ],
+      "cover": "covers/film.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "fluent-trial",
+      "name": "轻简横排",
+      "author": {
+        "name": "arelilumat143-commits",
+        "url": null
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "浅色紧凑的横排候选，译词显示在中文下方。",
+      "version": "1.0.0",
+      "tag": "fluent-trial-v1.0.0",
+      "bytes": 2066,
+      "min_qingjian": null,
+      "appearance": "light",
+      "tags": [
+        "浅色",
+        "简约",
+        "横排"
+      ],
+      "cover": "covers/fluent-trial.webp",
+      "screenshots": [
+        "vertical.webp",
+        "horizontal.webp",
+        "panel.webp",
+        "keyboard.webp",
+        "status.webp"
+      ]
+    },
+    {
+      "id": "linen",
+      "name": "织物",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "亚麻布的织纹与一圈缝线，高亮是一块缝上去的靛蓝帆布补丁，角上缝着木扣",
+      "version": "0.1.1",
+      "tag": "linen-v0.1.1",
+      "bytes": 433874,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "温暖",
+        "手作",
+        "布艺"
+      ],
+      "cover": "covers/linen.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "retro-pixel",
+      "name": "像素八位",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "八位游戏机年代的对话框：像素字体、双层硬边框、块状阴影，高亮行带一个选单光标",
+      "version": "0.1.1",
+      "tag": "retro-pixel-v0.1.1",
+      "bytes": 507893,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "像素",
+        "复古",
+        "游戏"
+      ],
+      "cover": "covers/retro-pixel.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "seasalt",
+      "name": "海盐",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "浅海的水面晃着阳光的波纹，底边是一道浪花漫上沙滩，沙上躺着几块海玻璃，盐粒偶尔闪一下；高亮是一片磨砂的海玻璃",
+      "version": "0.1.1",
+      "tag": "seasalt-v0.1.1",
+      "bytes": 102267,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "清爽",
+        "海边",
+        "夏天"
+      ],
+      "cover": "covers/seasalt.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "银翼",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "铝合金与金属拉丝，简洁而现代：浅色银铝、深色深空灰，按下去的金属键当高亮",
+      "version": "0.1.1",
+      "tag": "silver-v0.1.1",
+      "bytes": 9578,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "金属",
+        "简约",
+        "现代"
+      ],
+      "cover": "covers/silver.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "vinyl",
+      "name": "黑胶",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "黑胶唱片的沉静质感：深色纹理底、红标签高亮，旁边一张唱片慢慢转",
+      "version": "0.1.1",
+      "tag": "vinyl-v0.1.1",
+      "bytes": 4772,
+      "min_qingjian": "0.4.2",
+      "appearance": "dark",
+      "tags": [
+        "深色",
+        "复古",
+        "音乐"
+      ],
+      "cover": "covers/vinyl.webp",
+      "screenshots": [
+        "vertical.webp",
+        "horizontal.webp",
+        "panel.webp",
+        "keyboard.webp",
+        "status.webp"
+      ]
+    },
+    {
+      "id": "xmas-classic",
+      "name": "经典圣诞",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "红绿缎带绕一圈，顶上系着蝴蝶结，两角插着冬青和红果。高亮是一枚红色火漆印",
+      "version": "0.1.1",
+      "tag": "xmas-classic-v0.1.1",
+      "bytes": 191130,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "节日",
+        "圣诞",
+        "插画"
+      ],
+      "cover": "covers/xmas-classic.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    },
+    {
+      "id": "xmas-gingerbread",
+      "name": "姜饼屋",
+      "author": {
+        "name": "青简",
+        "url": "https://qingjian.app"
+      },
+      "license": "GPL-3.0-or-later",
+      "description": "姜饼做墙、糖霜做屋檐，顶上一面带圆窗的山墙，烟囱顶着雪。姜饼人在角落摇摆，另一角靠着一根拐杖糖。高亮是一块挤了糖霜边的姜饼",
+      "version": "0.1.1",
+      "tag": "xmas-gingerbread-v0.1.1",
+      "bytes": 201326,
+      "min_qingjian": "0.4.2",
+      "appearance": null,
+      "tags": [
+        "节日",
+        "圣诞",
+        "插画",
+        "可爱"
+      ],
+      "cover": "covers/xmas-gingerbread.webp",
+      "screenshots": [
+        "vertical.webp",
+        "vertical-dark.webp",
+        "horizontal.webp",
+        "horizontal-dark.webp",
+        "panel.webp",
+        "panel-dark.webp",
+        "keyboard.webp",
+        "keyboard-dark.webp",
+        "status.webp",
+        "status-dark.webp"
+      ]
+    }
+  ]
+}

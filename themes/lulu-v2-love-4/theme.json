@@ -1,0 +1,1248 @@
+{
+  "extends": "qingjian",
+  "schema": 1,
+  "meta": {
+    "id": "lulu-v2-love-4",
+    "name": "噜噜与噜妹 · 心动邮差",
+    "author": "阳阳墩的墩墩阳",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "description": "噜噜在左边挥挥手，每隔 2.5 秒就有一颗小爱心沿着候选框上方，直直飞向右边的噜妹。浅色是奶油橙，深色是热可可。",
+    "tags": ["温暖", "可爱", "插画"],
+    "min_qingjian": "0.4.2"
+  },
+  "variables": {
+    "surface": {
+      "light": "#FFF9ED",
+      "dark": "#35241F"
+    },
+    "edge": {
+      "light": "#FFB560",
+      "dark": "#A86537"
+    },
+    "text": {
+      "light": "#492718",
+      "dark": "#FFF1D7"
+    },
+    "accent": {
+      "light": "#FFBA54",
+      "dark": "#FFAD49"
+    },
+    "gloss": {
+      "light": "#89502A",
+      "dark": "#F3C89A"
+    },
+    "faint": {
+      "light": "#925835",
+      "dark": "#E4AF8A"
+    },
+    "diff": {
+      "light": "#C6304C",
+      "dark": "#FF9CA3"
+    },
+    "cloud": {
+      "light": "#9B452D",
+      "dark": "#FFA388"
+    },
+    "fresh": {
+      "light": "#426628",
+      "dark": "#BBD98B"
+    },
+    "dim": {
+      "light": "#EFCA9B",
+      "dark": "#946C59"
+    },
+    "status_accent": {
+      "light": "#AE4206",
+      "dark": "#FFBA59"
+    },
+    "shadow": {
+      "light": "#873B152B",
+      "dark": "#17070065"
+    },
+    "hl_text": "#442007",
+    "hl_gloss": "#5D2B0C",
+    "hl_faint": "#683111",
+    "hl_fresh": "#324315",
+    "hl_cloud": "#622809",
+    "hl_diff": "#8D1042"
+  },
+  "components": {
+    "row": {
+      "type": "frame",
+      "children": [
+        {
+          "type": "frame",
+          "id": "highlight",
+          "transition": {
+            "duration": 135,
+            "easing": "ease-out"
+          },
+          "when": "highlighted",
+          "span": "row",
+          "margin": [
+            0,
+            -6,
+            0,
+            -6
+          ],
+          "fill": {
+            "light": {
+              "linear": 90,
+              "stops": [
+                "#FFCF64",
+                "#FF9A4D"
+              ]
+            },
+            "dark": {
+              "linear": 90,
+              "stops": [
+                "#FFC357",
+                "#FF924A"
+              ]
+            }
+          },
+          "radius": 14
+        },
+        {
+          "type": "text",
+          "bind": "index",
+          "font": "index",
+          "margin": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "color": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        },
+        {
+          "type": "use",
+          "component": "word",
+          "margin": [
+            4,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "type": "annotation",
+          "bind": "annotation",
+          "when": "annotations",
+          "font": "annotation",
+          "gloss": {
+            "if": "highlighted",
+            "then": "@hl_gloss",
+            "else": "@gloss"
+          },
+          "fresh": {
+            "if": "highlighted",
+            "then": "@hl_fresh",
+            "else": "@fresh"
+          },
+          "faint": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          },
+          "margin": [
+            8,
+            0,
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    "item": {
+      "type": "frame",
+      "padding": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "highlight",
+          "transition": {
+            "duration": 135,
+            "easing": "ease-out"
+          },
+          "when": "highlighted",
+          "position": "absolute",
+          "inset": [
+            0,
+            -7,
+            0,
+            -7
+          ],
+          "fill": {
+            "light": {
+              "linear": 90,
+              "stops": [
+                "#FFCF64",
+                "#FF9A4D"
+              ]
+            },
+            "dark": {
+              "linear": 90,
+              "stops": [
+                "#FFC357",
+                "#FF924A"
+              ]
+            }
+          },
+          "radius": 14
+        },
+        {
+          "type": "text",
+          "bind": "index",
+          "font": "index",
+          "margin": [
+            8,
+            3,
+            0,
+            0
+          ],
+          "color": {
+            "if": "highlighted",
+            "then": "@hl_faint",
+            "else": "@faint"
+          }
+        },
+        {
+          "type": "use",
+          "component": "word",
+          "margin": [
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "status-cell": {
+      "type": "frame",
+      "padding": [
+        4,
+        7,
+        4,
+        7
+      ],
+      "children": [
+        {
+          "type": "text",
+          "bind": "text",
+          "font": "candidate",
+          "color": {
+            "if": "emphasized",
+            "then": "@status_accent",
+            "else": "@gloss"
+          }
+        },
+        {
+          "type": "icon",
+          "icon": "gear",
+          "when": "gear",
+          "size": 15,
+          "color": "@gloss"
+        }
+      ]
+    },
+    "love-letter": {
+      "type": "frame",
+      "width": 15,
+      "height": 15,
+      "fill": {
+        "image": "images/heart.svg"
+      },
+      "animation": {
+        "duration": 2500,
+        "loop": true,
+        "easing": "linear",
+        "keyframes": [
+          { "at": 0, "x": 0, "opacity": 0 },
+          { "at": 0.032, "x": 1, "opacity": 0.15 },
+          { "at": 0.072, "x": 6, "opacity": 0.85 },
+          { "at": 0.096, "x": 12, "opacity": 1 },
+          { "at": 0.16, "x": 33, "opacity": 1 },
+          { "at": 0.24, "x": 69, "opacity": 1 },
+          { "at": 0.32, "x": 113, "opacity": 1 },
+          { "at": 0.4, "x": 166, "opacity": 1 },
+          { "at": 0.5, "x": 243, "opacity": 1 },
+          { "at": 0.6, "x": 330, "opacity": 1 },
+          { "at": 0.7, "x": 437, "opacity": 1 },
+          { "at": 0.768, "x": 535, "opacity": 1 },
+          { "at": 0.82, "x": 640, "opacity": 1 },
+          { "at": 0.868, "x": 765, "opacity": 1 },
+          { "at": 0.912, "x": 950, "opacity": 1 },
+          { "at": 0.944, "x": 1230, "opacity": 1 },
+          { "at": 0.976, "x": 2000, "opacity": 1 },
+          { "at": 0.984, "x": 2030, "opacity": 0 },
+          { "at": 1, "x": 0, "opacity": 0 }
+        ]
+      }
+    }
+  },
+  "windows": {
+    "vertical": {
+      "radius": 16,
+      "border": {
+        "width": 1,
+        "color": "@edge"
+      },
+      "fill": "@surface",
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 5,
+          "blur": 12,
+          "color": "@shadow"
+        }
+      ],
+      "padding": [
+        12,
+        14,
+        10,
+        14
+      ],
+      "min_width": 180,
+      "children": [
+        {
+          "type": "use",
+          "component": "top_line"
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "table": {
+            "row_height": 29
+          },
+          "align_self": "stretch",
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "row"
+            }
+          ]
+        },
+        {
+          "type": "use",
+          "component": "pager",
+          "align_self": "end",
+          "margin": [
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -47,
+            "auto",
+            "auto",
+            3
+          ],
+          "width": 57,
+          "height": 57,
+          "animation": {
+            "duration": 420,
+            "easing": "ease-out",
+            "loop": false,
+            "keyframes": [
+              { "at": 0, "y": 4 },
+              { "at": 0.58333, "y": -0.45 },
+              { "at": 1, "y": 0 }
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                0,
+                "auto",
+                "auto",
+                0
+              ],
+              "width": 57,
+              "height": 57,
+              "animation": {
+                "duration": 6000,
+                "easing": "ease-in-out",
+                "loop": true,
+                "keyframes": [
+                  { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.05333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.0825, "rotate": -1, "scale": 0.982, "x": -0.08584, "y": 1.00173 },
+                  { "at": 0.1275, "rotate": 2.2, "scale": 1.034, "x": 0.3466, "y": -1.92467 },
+                  { "at": 0.16667, "rotate": 0.6, "scale": 1.006, "x": 0.14032, "y": -0.31252 },
+                  { "at": 0.215, "rotate": 1.8, "scale": 1.018, "x": 0.4351, "y": -0.93615 },
+                  { "at": 0.29167, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.37667, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.53667, "rotate": 0.32, "scale": 1.013, "x": -0.08914, "y": -0.39109 },
+                  { "at": 0.72333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.87, "rotate": -0.28, "scale": 1.01, "x": -0.28033, "y": -0.1448 },
+                  { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    12,
+                    "auto",
+                    "auto",
+                    0
+                  ],
+                  "width": 57,
+                  "height": 45,
+                  "fill": {
+                    "image": "images/lulu-face.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    0,
+                    "auto",
+                    "auto",
+                    20
+                  ],
+                  "width": 18,
+                  "height": 12.64,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.08667, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.13917, "rotate": -6, "scale": 1, "x": -0.60627, "y": 0.03177 },
+                      { "at": 0.18667, "rotate": 4, "scale": 1, "x": 0.40459, "y": 0.01413 },
+                      { "at": 0.225, "rotate": -2.6, "scale": 1, "x": -0.26311, "y": 0.00597 },
+                      { "at": 0.27833, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/orange.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    15,
+                    "auto",
+                    "auto",
+                    19
+                  ],
+                  "width": 26,
+                  "height": 10,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "opacity": 0 },
+                      { "at": 0.13167, "opacity": 0 },
+                      { "at": 0.13933, "opacity": 1 },
+                      { "at": 0.155, "opacity": 1 },
+                      { "at": 0.165, "opacity": 0 },
+                      { "at": 0.68, "opacity": 0 },
+                      { "at": 0.6875, "opacity": 1 },
+                      { "at": 0.699, "opacity": 1 },
+                      { "at": 0.70817, "opacity": 0 },
+                      { "at": 1, "opacity": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/lulu-blink.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    31,
+                    "auto",
+                    "auto",
+                    1
+                  ],
+                  "width": 21,
+                  "height": 21,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.0625, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.09167, "rotate": 8, "scale": 0.99, "x": 1.11887, "y": -0.15686 },
+                      { "at": 0.13083, "rotate": -24, "scale": 1.04, "x": -3.18714, "y": 1.34108 },
+                      { "at": 0.16833, "rotate": 14, "scale": 1.04, "x": 1.94198, "y": -0.63714 },
+                      { "at": 0.20333, "rotate": -18, "scale": 1.03, "x": -2.43672, "y": 0.87536 },
+                      { "at": 0.24167, "rotate": 8, "scale": 1.02, "x": 1.0846, "y": -0.39798 },
+                      { "at": 0.28667, "rotate": -3, "scale": 1, "x": -0.40514, "y": 0.12845 },
+                      { "at": 0.33, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/wave.png"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -52,
+            2,
+            "auto",
+            "auto"
+          ],
+          "width": 57,
+          "height": 57,
+          "animation": {
+            "duration": 505,
+            "easing": "ease-out",
+            "loop": false,
+            "keyframes": [
+              { "at": 0, "y": 4 },
+              { "at": 0.16832, "y": 4 },
+              { "at": 0.65347, "y": -0.45 },
+              { "at": 1, "y": 0 }
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                0,
+                "auto",
+                "auto",
+                0
+              ],
+              "width": 57,
+              "height": 57,
+              "animation": {
+                "duration": 6000,
+                "easing": "ease-in-out",
+                "loop": true,
+                "keyframes": [
+                  { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.175, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.23333, "rotate": -2, "scale": 1.012, "x": -0.91828, "y": -0.29597 },
+                  { "at": 0.29667, "rotate": -4.2, "scale": 1.024, "x": -1.94989, "y": -0.5525 },
+                  { "at": 0.33, "rotate": -3.6, "scale": 1.001, "x": -1.63419, "y": 0.37536 },
+                  { "at": 0.37833, "rotate": -3.8, "scale": 1.016, "x": -1.75069, "y": -0.35792 },
+                  { "at": 0.5, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.55, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.69667, "rotate": 0.35, "scale": 1.012, "x": 0.16073, "y": -0.31151 },
+                  { "at": 0.835, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.92667, "rotate": -0.22, "scale": 1.006, "x": -0.10043, "y": -0.15581 },
+                  { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    7,
+                    "auto",
+                    "auto",
+                    0
+                  ],
+                  "width": 57,
+                  "height": 50,
+                  "fill": {
+                    "image": "images/lumei-face.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    0,
+                    "auto",
+                    "auto",
+                    19
+                  ],
+                  "width": 17,
+                  "height": 8.18,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.19333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.27833, "rotate": 8, "scale": 1, "x": 0.51883, "y": -0.01966 },
+                      { "at": 0.335, "rotate": -9, "scale": 1, "x": -0.57388, "y": 0.10813 },
+                      { "at": 0.38333, "rotate": 5, "scale": 1, "x": 0.324, "y": -0.02078 },
+                      { "at": 0.44333, "rotate": -2, "scale": 1, "x": -0.12888, "y": 0.01621 },
+                      { "at": 0.5, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/sprout.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    23,
+                    "auto",
+                    "auto",
+                    16
+                  ],
+                  "width": 27,
+                  "height": 9,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "opacity": 0 },
+                      { "at": 0.30167, "opacity": 0 },
+                      { "at": 0.30933, "opacity": 1 },
+                      { "at": 0.325, "opacity": 1 },
+                      { "at": 0.335, "opacity": 0 },
+                      { "at": 0.81833, "opacity": 0 },
+                      { "at": 0.82583, "opacity": 1 },
+                      { "at": 0.83733, "opacity": 1 },
+                      { "at": 0.8465, "opacity": 0 },
+                      { "at": 1, "opacity": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/lumei-blink.png"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -72,
+            39,
+            "auto",
+            33
+          ],
+          "height": 72,
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                0,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 0.22,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                8,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 0.45,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                16,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 1,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizontal": {
+      "radius": 16,
+      "border": {
+        "width": 1,
+        "color": "@edge"
+      },
+      "fill": "@surface",
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 5,
+          "blur": 12,
+          "color": "@shadow"
+        }
+      ],
+      "padding": [
+        12,
+        14,
+        10,
+        14
+      ],
+      "min_width": 150,
+      "children": [
+        {
+          "type": "use",
+          "component": "top_line"
+        },
+        {
+          "type": "frame",
+          "when": "candidates",
+          "align_self": "stretch",
+          "padding": [
+            0,
+            7,
+            0,
+            7
+          ],
+          "gap": 17,
+          "children": [
+            {
+              "type": "repeat",
+              "bind": "candidates",
+              "component": "item"
+            },
+            {
+              "type": "frame",
+              "when": "page",
+              "margin": [
+                0,
+                -5,
+                0,
+                "auto"
+              ],
+              "padding": [
+                0,
+                0,
+                0,
+                5
+              ],
+              "children": [
+                {
+                  "type": "use",
+                  "component": "pager",
+                  "margin": [
+                    8,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "annotation",
+          "bind": "highlighted.annotation",
+          "when": "highlighted.annotation|annotation_slot",
+          "font": "annotation",
+          "gloss": "@gloss",
+          "fresh": "@fresh",
+          "faint": "@faint",
+          "margin": [
+            2,
+            -5,
+            0,
+            5
+          ],
+          "padding": [
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -47,
+            "auto",
+            "auto",
+            3
+          ],
+          "width": 57,
+          "height": 57,
+          "animation": {
+            "duration": 420,
+            "easing": "ease-out",
+            "loop": false,
+            "keyframes": [
+              { "at": 0, "y": 4 },
+              { "at": 0.58333, "y": -0.45 },
+              { "at": 1, "y": 0 }
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                0,
+                "auto",
+                "auto",
+                0
+              ],
+              "width": 57,
+              "height": 57,
+              "animation": {
+                "duration": 6000,
+                "easing": "ease-in-out",
+                "loop": true,
+                "keyframes": [
+                  { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.05333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.0825, "rotate": -1, "scale": 0.982, "x": -0.08584, "y": 1.00173 },
+                  { "at": 0.1275, "rotate": 2.2, "scale": 1.034, "x": 0.3466, "y": -1.92467 },
+                  { "at": 0.16667, "rotate": 0.6, "scale": 1.006, "x": 0.14032, "y": -0.31252 },
+                  { "at": 0.215, "rotate": 1.8, "scale": 1.018, "x": 0.4351, "y": -0.93615 },
+                  { "at": 0.29167, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.37667, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.53667, "rotate": 0.32, "scale": 1.013, "x": -0.08914, "y": -0.39109 },
+                  { "at": 0.72333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.87, "rotate": -0.28, "scale": 1.01, "x": -0.28033, "y": -0.1448 },
+                  { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    12,
+                    "auto",
+                    "auto",
+                    0
+                  ],
+                  "width": 57,
+                  "height": 45,
+                  "fill": {
+                    "image": "images/lulu-face.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    0,
+                    "auto",
+                    "auto",
+                    20
+                  ],
+                  "width": 18,
+                  "height": 12.64,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.08667, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.13917, "rotate": -6, "scale": 1, "x": -0.60627, "y": 0.03177 },
+                      { "at": 0.18667, "rotate": 4, "scale": 1, "x": 0.40459, "y": 0.01413 },
+                      { "at": 0.225, "rotate": -2.6, "scale": 1, "x": -0.26311, "y": 0.00597 },
+                      { "at": 0.27833, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/orange.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    15,
+                    "auto",
+                    "auto",
+                    19
+                  ],
+                  "width": 26,
+                  "height": 10,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "opacity": 0 },
+                      { "at": 0.13167, "opacity": 0 },
+                      { "at": 0.13933, "opacity": 1 },
+                      { "at": 0.155, "opacity": 1 },
+                      { "at": 0.165, "opacity": 0 },
+                      { "at": 0.68, "opacity": 0 },
+                      { "at": 0.6875, "opacity": 1 },
+                      { "at": 0.699, "opacity": 1 },
+                      { "at": 0.70817, "opacity": 0 },
+                      { "at": 1, "opacity": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/lulu-blink.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    31,
+                    "auto",
+                    "auto",
+                    1
+                  ],
+                  "width": 21,
+                  "height": 21,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.0625, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.09167, "rotate": 8, "scale": 0.99, "x": 1.11887, "y": -0.15686 },
+                      { "at": 0.13083, "rotate": -24, "scale": 1.04, "x": -3.18714, "y": 1.34108 },
+                      { "at": 0.16833, "rotate": 14, "scale": 1.04, "x": 1.94198, "y": -0.63714 },
+                      { "at": 0.20333, "rotate": -18, "scale": 1.03, "x": -2.43672, "y": 0.87536 },
+                      { "at": 0.24167, "rotate": 8, "scale": 1.02, "x": 1.0846, "y": -0.39798 },
+                      { "at": 0.28667, "rotate": -3, "scale": 1, "x": -0.40514, "y": 0.12845 },
+                      { "at": 0.33, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/wave.png"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -52,
+            2,
+            "auto",
+            "auto"
+          ],
+          "width": 57,
+          "height": 57,
+          "animation": {
+            "duration": 505,
+            "easing": "ease-out",
+            "loop": false,
+            "keyframes": [
+              { "at": 0, "y": 4 },
+              { "at": 0.16832, "y": 4 },
+              { "at": 0.65347, "y": -0.45 },
+              { "at": 1, "y": 0 }
+            ]
+          },
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                0,
+                "auto",
+                "auto",
+                0
+              ],
+              "width": 57,
+              "height": 57,
+              "animation": {
+                "duration": 6000,
+                "easing": "ease-in-out",
+                "loop": true,
+                "keyframes": [
+                  { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.175, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.23333, "rotate": -2, "scale": 1.012, "x": -0.91828, "y": -0.29597 },
+                  { "at": 0.29667, "rotate": -4.2, "scale": 1.024, "x": -1.94989, "y": -0.5525 },
+                  { "at": 0.33, "rotate": -3.6, "scale": 1.001, "x": -1.63419, "y": 0.37536 },
+                  { "at": 0.37833, "rotate": -3.8, "scale": 1.016, "x": -1.75069, "y": -0.35792 },
+                  { "at": 0.5, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.55, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.69667, "rotate": 0.35, "scale": 1.012, "x": 0.16073, "y": -0.31151 },
+                  { "at": 0.835, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                  { "at": 0.92667, "rotate": -0.22, "scale": 1.006, "x": -0.10043, "y": -0.15581 },
+                  { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    7,
+                    "auto",
+                    "auto",
+                    0
+                  ],
+                  "width": 57,
+                  "height": 50,
+                  "fill": {
+                    "image": "images/lumei-face.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    0,
+                    "auto",
+                    "auto",
+                    19
+                  ],
+                  "width": 17,
+                  "height": 8.18,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.19333, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 0.27833, "rotate": 8, "scale": 1, "x": 0.51883, "y": -0.01966 },
+                      { "at": 0.335, "rotate": -9, "scale": 1, "x": -0.57388, "y": 0.10813 },
+                      { "at": 0.38333, "rotate": 5, "scale": 1, "x": 0.324, "y": -0.02078 },
+                      { "at": 0.44333, "rotate": -2, "scale": 1, "x": -0.12888, "y": 0.01621 },
+                      { "at": 0.5, "rotate": 0, "scale": 1, "x": 0, "y": 0 },
+                      { "at": 1, "rotate": 0, "scale": 1, "x": 0, "y": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/sprout.png"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "position": "absolute",
+                  "inset": [
+                    23,
+                    "auto",
+                    "auto",
+                    16
+                  ],
+                  "width": 27,
+                  "height": 9,
+                  "animation": {
+                    "duration": 6000,
+                    "easing": "ease-in-out",
+                    "loop": true,
+                    "keyframes": [
+                      { "at": 0, "opacity": 0 },
+                      { "at": 0.30167, "opacity": 0 },
+                      { "at": 0.30933, "opacity": 1 },
+                      { "at": 0.325, "opacity": 1 },
+                      { "at": 0.335, "opacity": 0 },
+                      { "at": 0.81833, "opacity": 0 },
+                      { "at": 0.82583, "opacity": 1 },
+                      { "at": 0.83733, "opacity": 1 },
+                      { "at": 0.8465, "opacity": 0 },
+                      { "at": 1, "opacity": 0 }
+                    ]
+                  },
+                  "fill": {
+                    "image": "images/lumei-blink.png"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "position": "absolute",
+          "inset": [
+            -72,
+            39,
+            "auto",
+            33
+          ],
+          "height": 72,
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                0,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 0.22,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                8,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 0.45,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "position": "absolute",
+              "inset": [
+                48,
+                16,
+                "auto",
+                0
+              ],
+              "height": 15,
+              "clip": true,
+              "opacity": 1,
+              "children": [
+                {
+                  "type": "use",
+                  "component": "love-letter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "status_bar": {
+    "root": {
+      "type": "frame",
+      "radius": 16,
+      "border": {
+        "width": 1,
+        "color": "@edge"
+      },
+      "fill": "@surface",
+      "effects": [
+        {
+          "type": "drop-shadow",
+          "y": 5,
+          "blur": 12,
+          "color": "@shadow"
+        }
+      ],
+      "padding": [
+        2,
+        6,
+        2,
+        6
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "width": 29,
+          "height": 29,
+          "fill": {
+            "image": "images/lulu.png"
+          },
+          "when": "!mode.english"
+        },
+        {
+          "type": "frame",
+          "width": 29,
+          "height": 29,
+          "fill": {
+            "image": "images/lumei.png"
+          },
+          "when": "mode.english"
+        },
+        {
+          "type": "repeat",
+          "bind": "cells",
+          "component": "status-cell"
+        }
+      ]
+    }
+  },
+  "panel": {
+    "radius": 16,
+    "highlight": "@accent",
+    "highlight_text": "@hl_text",
+    "pill_fill": "@accent",
+    "pill_text": "@hl_text"
+  }
+}
